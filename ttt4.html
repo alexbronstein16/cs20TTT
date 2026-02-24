@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Tic Tac Toe Part 4</title>
+
+    <style>
+        #board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            gap: 10px;
+
+        }
+
+        .square {
+            width: 100px;
+            height: 100px;
+            border: 2px solid black;
+            font-size: 70px;
+            text-align: center;
+            line-height: 100px;
+        }
+
+        /* hover efefct */
+        .square:hover {
+            background-color: #d3d3d3;
+        }
+
+        /* turn box  */
+        #turn {
+            border: 2px solid #000000;
+            padding: 10px;
+            text-align: center;
+            width: 200px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* center everything  */
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* win con */
+        #win {
+            border: 2px solid #000000;
+            padding: 10px;
+            text-align: center;
+            width: 200px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Tic Tac Toe</h1>
+    
+    <button onclick="start()">Start Game</button>
+
+    <div id="turn"></div>
+    <div id="board">
+        <script>
+            const NUM_SQUARES = 9;
+            for (i = 0; i < NUM_SQUARES; i++) {
+                id = "sq" + i;
+                document.write("<div class='square' id='" + id + "'></div>");
+            }
+        </script>
+    </div>
+        <div id="win"></div>
+
+    <script>
+
+        var squares = document.querySelectorAll(".square");
+        var clickCount;
+        var gameOver;
+
+        //start game
+        start();
+        // define click function 
+        function squareClicked() {
+            var squareId = this.id;
+            //check if game is over
+            if(gameOver){
+                return;
+            }
+            //ensures that we cant click on squares that already have text
+            if (document.getElementById(squareId).innerText !== "") {
+                return;
+            }
+            //check whose turn it is
+            if (clickCount % 2 == 0) {
+                document.getElementById(squareId).innerText = "X";
+            } else {
+                document.getElementById(squareId).innerText = "O";
+            }
+            clickCount++;
+            //part4 function
+            afterClick();
+
+            //update whose turn it is
+            if (clickCount % 2 == 0) {
+                document.getElementById("turn").innerText = "X's turn";
+            } else {
+                document.getElementById("turn").innerText = "O's turn";
+            }
+        }
+
+        //apply function to each square on click 
+        squares.forEach(function (square) {
+            square.onclick = squareClicked;
+        });
+
+
+        //start game function 
+        function start() {
+            gameOver = false;
+            // clear board
+             squares.forEach(function(square) {
+                square.innerText = "";
+             });
+            document.getElementById("win").innerText = "";
+            //randomly either choose 1 or 0 to determine who starts 
+            clickCount = Math.round(Math.random());
+
+            if (clickCount % 2 == 0) {
+                document.getElementById("turn").innerText = "X's turn";
+            } else {
+                document.getElementById("turn").innerText = "O's turn";
+            }
+
+        }
+        //function for part 4 stuff
+        function afterClick(){
+            var moves = [];
+            
+            squares.forEach(function(square){
+                if (square.innerText == ""){
+                    moves.push("-");
+                }else{
+                    moves.push(square.innerText);
+                }
+            });
+
+            //win cons 
+            var winConditions = [
+                moves[0] + moves[1] + moves[2],
+                moves[3] + moves[4] + moves[5],
+                moves[6] + moves[7] + moves[8],
+                moves[0] + moves[3] + moves[6],
+                moves[1] + moves[4] + moves[7],
+                moves[2] + moves[5] + moves[8],
+                moves[0] + moves[4] + moves[8],
+                moves[2] + moves[4] + moves[6]
+            ]
+            //check 
+            if(winConditions.includes("XXX")){
+                document.getElementById("win").innerText = "X wins!";
+                gameOver = true;
+            }else if(winConditions.includes("OOO")){
+                document.getElementById("win").innerText = "O wins!";
+                gameOver = true;
+            }else if(!(moves.includes("-"))){
+                document.getElementById("win").innerText = "Tie game";
+                gameOver = true;
+            }
+
+        }
+
+
+    </script>
+</body>
+
+</html>
